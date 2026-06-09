@@ -11,9 +11,7 @@ adapters, and a thin FastAPI layer translates HTTP to domain calls. That makes
 the business logic easy to test in isolation and the infrastructure easy to
 swap.
 
-> This is a sanitized, self-contained release. It ships with **no users and no
-> data** — you bootstrap an admin on first run and load your own (or the
-> optional synthetic demo dataset).
+A demo version is visible at https://demo.pulsipherlab.org
 
 ## Features
 
