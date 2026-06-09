@@ -1,0 +1,10 @@
+node_modules
+.vite
+src
+public
+*.config.ts
+*.config.js
+tsconfig*.json
+package*.json
+index.html
+README.md

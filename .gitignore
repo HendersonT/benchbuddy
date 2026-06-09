@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment files (never commit real secrets — only .env.example is tracked)
+.env
+.env.*
+!.env.example
+
+# Real lab data / proprietary sequences are not part of this public repo
+backend/data/genbank/
+data/inventree-import/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+.npm
+.eslintcache
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# Alembic
+backend/alembic/versions/__pycache__/
+
+# Ruff
+.ruff_cache/
+
+# Uploaded files (persisted via Docker volume / bind-mount; not committed)
+data/uploads/*
+!data/uploads/.gitkeep
+.claude/

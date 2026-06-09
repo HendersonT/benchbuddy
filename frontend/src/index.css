@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Override Tailwind v4 preflight anchor color to prevent blue-on-blue buttons */
+a {
+  color: inherit;
+  text-decoration: inherit;
+}

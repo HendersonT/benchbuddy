@@ -1,0 +1,26 @@
+services:
+  lab-api:
+    environment:
+      - COOKIE_SECURE=false
+    volumes:
+      - ./data/uploads:/data/uploads
+
+  postgres:
+    image: postgres:16
+    container_name: benchbuddy-db-dev
+    environment:
+      POSTGRES_USER: benchbuddy
+      POSTGRES_PASSWORD: benchbuddy_dev
+      POSTGRES_DB: benchbuddy
+    ports:
+      - "5432:5432"
+    volumes:
+      - benchbuddy_pgdata_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchbuddy"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  benchbuddy_pgdata_dev:

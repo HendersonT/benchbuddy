@@ -1,0 +1,56 @@
+services:
+  lab-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: benchbuddy-api
+    env_file: .env
+    environment:
+      - MONITORING_ENABLED=true
+      - MONITORING_HOST_PROC=/host/proc
+      - MONITORING_HOST_SYS=/host/sys
+      - MONITORING_STORAGE_PATHS=/host/benchbuddy:project_files
+      - MONITORING_CONTAINER_NAMES=benchbuddy-api,benchbuddy-db,benchbuddy-frontend
+    volumes:
+      - benchbuddy_uploads:/data/uploads
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - .:/host/benchbuddy:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  lab-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: benchbuddy-frontend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    depends_on:
+      - lab-api
+
+  postgres:
+    image: postgres:16
+    container_name: benchbuddy-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-benchbuddy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-benchbuddy}
+      POSTGRES_DB: ${POSTGRES_DB:-benchbuddy}
+    volumes:
+      - benchbuddy_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchbuddy"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  benchbuddy_uploads:
+  benchbuddy_pgdata:
