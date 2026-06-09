@@ -103,12 +103,6 @@ pytest tests/integration -q   # needs PostgreSQL
 pytest tests/e2e -q           # needs the full stack
 ```
 
-## Security
-
-No production secrets are committed — everything sensitive is supplied via
-environment variables (`.env`, gitignored). See [`SECURITY.md`](SECURITY.md)
-for reporting and hardening notes.
-
 ## License
 
 [MIT](LICENSE) © 2026 BenchBuddy contributors.
